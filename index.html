@@ -587,6 +587,53 @@ input[type="file"]::file-selector-button { border: 1px solid var(--line); backgr
   .filters:not(.stack-f) > span[style*="margin-left:auto"] { margin-left: 0 !important; }
   .filters select, .filters input[type="date"] { width: 100%; }
 }
+
+/* ---------- Wave chart ---------- */
+:root { --c1: #0E8C7A; --c2: #2F6BD8; --c3: #B7841F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #1F9E8B; --c2: #5B8CE6; --c3: #C98A2B; } }
+:root[data-theme="dark"] { --c1: #1F9E8B; --c2: #5B8CE6; --c3: #C98A2B; }
+.key { display: inline-block; width: 12px; height: 3px; border-radius: 3px; margin-right: 6px; vertical-align: 3px; }
+.wv-leg { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); font-weight: 600; min-height: 20px; }
+.wv-leg b { color: var(--ink); font-weight: 800; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.wv-when { font-size: 12px; color: var(--ink-3); font-weight: 600; margin-bottom: 6px; }
+.wv-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+.wv-y { position: relative; height: 170px; min-width: 18px; }
+.wv-y span { position: absolute; right: 0; transform: translateY(-50%); font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.wv-plot { position: relative; height: 170px; touch-action: pan-y; cursor: crosshair; border-radius: 4px; }
+.wv-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wv-g { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.wv-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--surface); transform: translate(-50%, -50%); pointer-events: none; }
+.wv-cross { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink-3); pointer-events: none; display: none; }
+.wv-x { position: relative; height: 16px; margin-top: 8px; grid-column: 2; font-size: 11px; color: var(--ink-3); }
+.wv-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.wv-x span:first-child { transform: none; } .wv-x span:last-child { transform: translateX(-100%); }
+.wv-mini { position: relative; height: 58px; margin: 4px 5px; }
+.wv-mini svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fold > summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--accent); padding: 8px 0; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tile { background: var(--surface-2); border-radius: 12px; padding: 12px 13px; min-width: 0; }
+.tile b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.tile span { font-size: 12.5px; font-weight: 600; color: var(--ink-2); } .tile small { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+@media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.scroll-x { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .scroll-x::-webkit-scrollbar { display: none; }
+.fchip { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 99px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.fchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.fchip .c { font-weight: 600; opacity: .75; font-variant-numeric: tabular-nums; }
+.fchip svg { width: 14px; height: 14px; }
+.tags { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; } .tags b { color: var(--ink); font-weight: 700; }
+
+/* Quick options */
+.qos { display: flex; flex-wrap: wrap; gap: 8px; }
+.qo { position: relative; } .qo input { position: absolute; opacity: 0; width: 100%; height: 100%; left: 0; top: 0; margin: 0; cursor: pointer; }
+.qo span, .qb { display: inline-block; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.qo input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 700; } .qo input:checked + span::before { content: "✓ "; color: var(--accent); }
+.qo input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qb { border-style: dashed; } .qb:hover { background: var(--surface-2); }
+.ownrow { display: flex; gap: 8px; } .ownrow input { flex: 1; }
+.ownrow .btn { flex: none; }
+.lc { cursor: default; } .lc .who1 { border: 0; background: none; padding: 0; text-align: left; color: inherit; cursor: pointer; min-width: 0; }
+.lc .calls { display: flex; gap: 8px; } .lc .ibtn { width: 42px; height: 42px; text-decoration: none; } .lc .ibtn.call { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.sapp .card-h { flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -804,19 +851,20 @@ function stageStepper(l) {
 }
 
 /* ================= Staff App: state ================= */
-const cfg = () => DEFAULT_SETTINGS;
+const cfg = () => { const a = (S.meta && S.meta.adminLists) || {}; const c = Object.assign({}, DEFAULT_SETTINGS); ['projects', 'sources', 'lostReasons'].forEach(k => { if (Array.isArray(a[k]) && a[k].length) c[k] = a[k]; }); return c; };
 const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
 function downloadBlob(filename, text, type) {
   const blob = new Blob([text], { type: type || 'application/json' }); const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
-async function shareOrDownload(filename, text) {
+async function shareOrDownload(filename, text, type) {
+  type = type || 'application/json';
   try {
-    const file = new File([text], filename, { type: 'application/json' });
+    const file = new File([text], filename, { type });
     if (navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { await navigator.share({ files: [file], title: filename }); return 'shared'; }
   } catch (e) { if (e && e.name === 'AbortError') return 'cancelled'; }
-  downloadBlob(filename, text); return 'downloaded';
+  downloadBlob(filename, text, type); return 'downloaded';
 }
 const LS_KEY = 'veershree-staff-v1';
 const FILE_STAFF = 'veershree-staff-export';
@@ -825,7 +873,7 @@ const FILE_BACKUP = 'veershree-staff-backup';
 const S = {
   mode: 'loading', db: null, user: null, me: null, myName: '', unsub: null,
   profile: null, meta: { exports: [], adminImports: [] }, leads: new Map(), ver: 0, loaded: false, stale: false,
-  view: 'home', drawer: null, modal: null, lf: { q: '', f: 'open' }, dirty: {}, demoReason: '', pendingExport: null,
+  view: 'home', drawer: null, modal: null, lf: { q: '', f: 'open', site: '', due: '', stage: '', heat: '', source: '', want: '', added: '' }, range: '30d', dirty: {}, demoReason: '', pendingExport: null,
 };
 const leadsArr = () => [...S.leads.values()];
 const getLead = id => S.leads.get(id);
@@ -876,9 +924,247 @@ function startCloud() {
   });
 }
 
+/* ================= Wave chart ================= */
+const SER = [['calls', 'Calls', 'var(--c1)'], ['visits', 'Site visits', 'var(--c2)'], ['bookings', 'Bookings', 'var(--c3)']];
+const RANGES = [['7d', '7 days'], ['30d', '30 days'], ['6m', '6 months']];
+function rangeStart(range) { const now = Date.now(); return range === '6m' ? addMonths(monthStart(now), -5) : addDays(startOfDay(now), -((parseInt(range, 10) || 7) - 1)); }
+function waveRows(range, events) {
+  const rows = [], map = {}; const s = rangeStart(range); const month = range === '6m'; const n = month ? 6 : parseInt(range, 10);
+  for (let i = 0; i < n; i++) {
+    const at = month ? addMonths(s, i) : addDays(s, i); const d = new Date(at);
+    const r = { l: month ? MON[d.getMonth()] : fmtDate(at), t: month ? `${MONTHS[d.getMonth()]} ${d.getFullYear()}` : `${WD[d.getDay()]}, ${fmtDate(at)}`, calls: 0, visits: 0, bookings: 0 };
+    rows.push(r); map[month ? dayKey(at).slice(0, 7) : dayKey(at)] = r;
+  }
+  events.forEach(e => { if (!(e.at >= s)) return; const k = dayKey(e.at); const r = map[month ? k.slice(0, 7) : k]; if (r) r[e.k]++; });
+  return rows;
+}
+const sumRows = rows => rows.reduce((t, r) => { SER.forEach(([k]) => { t[k] += r[k]; }); return t; }, { calls: 0, visits: 0, bookings: 0 });
+function wavePath(p) {
+  // Monotone curve: smooth like a wave, but never rises above or dips below the real numbers.
+  const n = p.length; if (n < 2) return ''; const d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
+  let s = `M${p[0][0].toFixed(2)} ${p[0][1].toFixed(2)}`;
+  for (let i = 0; i < n - 1; i++) { const h = (p[i + 1][0] - p[i][0]) / 3; s += `C${(p[i][0] + h).toFixed(2)} ${(p[i][1] + m[i] * h).toFixed(2)} ${(p[i + 1][0] - h).toFixed(2)} ${(p[i + 1][1] - m[i + 1] * h).toFixed(2)} ${p[i + 1][0].toFixed(2)} ${p[i + 1][1].toFixed(2)}`; }
+  return s;
+}
+function waveTop(rows) { const max = Math.max(...rows.flatMap(r => SER.map(([k]) => r[k]))); let p = 1; for (;;) { for (const x of [4, 6, 8, 10, 20, 30]) if (x * p >= max) return x * p; p *= 10; } }
+function waveSvg(rows, top) {
+  const n = rows.length; const pts = k => rows.map((r, i) => [i / (n - 1) * 100, 100 - r[k] / top * 100]);
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${SER.map(([k, , c]) => `<path d="${wavePath(pts(k))}L100 100L0 100Z" style="fill:${c};opacity:.09"/>`).join('')}${SER.map(([k, , c]) => `<path d="${wavePath(pts(k))}" vector-effect="non-scaling-stroke" style="fill:none;stroke:${c};stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>`).join('')}</svg>`;
+}
+function waveMini(rows) { return `<div class="wv-mini" role="img" aria-label="Last ${rows.length} days: ${SER.map(([k, l]) => sumRows(rows)[k] + ' ' + l.toLowerCase()).join(', ')}">${waveSvg(rows, waveTop(rows))}</div>`; }
+function waveLegend(r) { return SER.map(([k, l, c]) => `<span><i class="key" style="background:${c}"></i>${l}<b>${r[k]}</b></span>`).join(''); }
+function waveChart(rows, total) {
+  const top = waveTop(rows), n = rows.length, last = rows[n - 1]; const y = v => 100 - v / top * 100;
+  const step = n > 12 ? 7 : 1; const xs = rows.map((r, i) => [r, i]).filter(([, i]) => (n - 1 - i) % step === 0);
+  return `<div class="wv" data-rows="${esc(JSON.stringify(rows))}" data-total="${esc(total)}" data-top="${top}"><div class="wv-when">${esc(total)}</div><div class="wv-leg">${waveLegend(sumRows(rows))}</div>
+    <div class="wv-body"><div class="wv-y">${[top, top / 2, 0].map(v => `<span style="top:${y(v)}%">${v.toLocaleString('en-IN')}</span>`).join('')}</div>
+    <div class="wv-plot" tabindex="0" role="img" aria-label="Wave chart of calls, site visits and bookings. Use the arrow keys to read each point.">${[top, top / 2, 0].map(v => `<div class="wv-g" style="top:${y(v)}%"></div>`).join('')}${waveSvg(rows, top)}<div class="wv-cross"></div>${SER.map(([k, , c]) => `<i class="wv-dot" data-k="${k}" style="left:100%;top:${y(last[k])}%;background:${c}"></i>`).join('')}</div>
+    <div class="wv-x">${xs.map(([r, i]) => `<span style="left:${i / (n - 1) * 100}%">${esc(r.l)}</span>`).join('')}</div></div>
+    <details class="fold"><summary>See numbers as a table</summary><table class="tbl plain"><thead><tr><th>Date</th>${SER.map(([, l]) => `<th class="n">${l}</th>`).join('')}</tr></thead><tbody>${rows.slice().reverse().map(r => `<tr><td>${esc(r.t)}</td>${SER.map(([k]) => `<td class="n">${r[k]}</td>`).join('')}</tr>`).join('')}</tbody></table></details></div>`;
+}
+function waveShow(plot, i) {
+  const w = plot.closest('.wv'); const rows = JSON.parse(w.dataset.rows); const n = rows.length; const off = i == null; const r = rows[off ? n - 1 : i]; const x = (off ? n - 1 : i) / (n - 1) * 100;
+  plot.dataset.i = off ? '' : i;
+  w.querySelector('.wv-when').textContent = off ? w.dataset.total : r.t; w.querySelector('.wv-leg').innerHTML = waveLegend(off ? sumRows(rows) : r);
+  const c = plot.querySelector('.wv-cross'); c.style.display = off ? 'none' : 'block'; c.style.left = x + '%';
+  plot.querySelectorAll('.wv-dot').forEach(d => { d.style.left = x + '%'; d.style.top = (100 - r[d.dataset.k] / Number(w.dataset.top) * 100) + '%'; });
+}
+const wavePt = e => { const p = e.target.closest && e.target.closest('.wv-plot'); if (!p) return; const b = p.getBoundingClientRect(); const n = JSON.parse(p.closest('.wv').dataset.rows).length; waveShow(p, Math.max(0, Math.min(n - 1, Math.round((e.clientX - b.left) / b.width * (n - 1))))); };
+document.addEventListener('pointermove', wavePt); document.addEventListener('pointerdown', wavePt);
+document.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; const p = e.target.closest && e.target.closest('.wv-plot'); if (p && !p.contains(e.relatedTarget)) waveShow(p, null); });
+document.addEventListener('keydown', e => { const p = e.target; if (!p.classList || !p.classList.contains('wv-plot') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; e.preventDefault(); const n = JSON.parse(p.closest('.wv').dataset.rows).length; const c = p.dataset.i ? Number(p.dataset.i) : n - 1; waveShow(p, Math.max(0, Math.min(n - 1, c + (e.key === 'ArrowLeft' ? -1 : 1)))); });
+const rangeSeg = () => `<span class="seg">${RANGES.map(([k, l]) => `<button type="button" data-act="wrange" data-v="${k}" aria-pressed="${S.range === k}">${l}</button>`).join('')}</span>`;
+const rangeText = () => 'Total for the last ' + RANGES.find(r => r[0] === S.range)[1];
+const shortSite = s => String(s || 'No site').replace(/^Veershree\s+/i, '');
+function tagLines(e) {
+  const row = (l, a) => Array.isArray(a) && a.length ? `<div class="tags">${l ? `<b>${l}:</b> ` : ''}${esc(a.join(', '))}</div>` : '';
+  return row(e.t === 'followup' ? 'Said' : '', e.said) + row('Wants us to send', e.send) + row('Asked about', e.asked);
+}
+const tagText = e => [].concat(e.said || [], e.send && e.send.length ? ['Send: ' + e.send.join(', ')] : [], e.asked && e.asked.length ? ['Asked: ' + e.asked.join(', ')] : []).join(', ');
+
+/* ================= Quick options ================= */
+const Q = {
+  outcome: OUTCOMES,
+  said: ['Will visit tomorrow', 'Will visit this weekend', 'Call back tomorrow', 'Call after a week', 'Will discuss with family', 'Wants best price', 'Comparing other projects', 'Needs bank loan', 'Ready to book', 'Did not pick up', 'Not interested now'],
+  send: ['Documents', 'Project details / brochure', 'Location', 'Layout plan', 'Price and payment plan', 'Photos / video', '7/12 extract', 'NA order'],
+  asked: ['Price per sq ft', 'Available plots', 'Plot sizes', 'Clear title', 'NA approval', 'Loan available', 'Road, water, light', 'Distance from highway', 'Registration date', 'Discount'],
+  visitinfo: ['Pickup needed', 'Coming with family', 'Coming by own vehicle', 'Meet at site office', 'Broker coming along'],
+  reaction: ['Liked the plot', 'Wants to compare', 'Liked, price concern', 'Needs family visit', 'Did not like'],
+  feedback: ['Liked the location', 'Liked the plot size', 'Price is high', 'Wants discount', 'Wants corner plot', 'Will bring family', 'Road / water concern', 'Ready to book'],
+  deal: ['Price agreed', 'Payment plan shared', 'Token amount discussed', 'Token date fixed', 'Loan file started', 'Documents shared', 'Negotiating price'],
+  payment: ['Token paid', 'Full payment', 'Instalment plan', 'Bank loan', 'Agreement date fixed'],
+  reopen: ['Customer called again', 'Loan approved', 'Budget increased', 'New plot available', 'Marked by mistake'],
+  delreason: ['Duplicate customer', 'Wrong number', 'Added by mistake', 'Asked us not to call', 'Not a real enquiry'],
+  budget: ['Under 10 lakh', '10–15 lakh', '15–20 lakh', '20–25 lakh', '25–35 lakh', '35–50 lakh', 'Above 50 lakh'],
+  notes: ['Wants corner plot', 'For investment', 'For own house', 'Ready to buy', 'Family will decide', 'Needs loan', 'Call only in the evening'],
+  adminnote: ['Site visit tomorrow', 'Please call this customer', 'Need documents', 'Need price approval', 'On leave tomorrow'],
+};
+const Q_LABEL = { project: 'Sites', source: 'Sources', budget: 'Budgets', outcome: 'Call results', said: 'What the customer said', send: 'Things to send', asked: 'Customer questions', visitinfo: 'Visit details', reaction: 'Visit reactions', feedback: 'Visit feedback', deal: 'Deal steps', payment: 'Booking payment', lost: 'Lost reasons', reopen: 'Reopen reasons', delreason: 'Delete reasons' };
+// What a quick option fills in by itself: [call result, days until the next follow-up]
+const SAID_RULE = { 'Will visit tomorrow': ['Visit agreed', () => 1], 'Will visit this weekend': ['Visit agreed', () => ((6 - new Date().getDay() + 7) % 7) || 1], 'Call back tomorrow': ['Call back later', () => 1], 'Call after a week': ['Call back later', () => 7], 'Did not pick up': ['Not reachable', () => 1], 'Not interested now': ['Not interested', () => 30] };
+const uniq = a => [...new Set(a.filter(Boolean))];
+const mine = key => ((S.meta && S.meta.custom) || {})[key] || [];
+const optsFor = key => uniq((key === 'project' ? cfg().projects : key === 'source' ? cfg().sources : key === 'lost' ? cfg().lostReasons : Q[key] || []).concat(mine(key)));
+async function remember(pairs) {
+  const custom = Object.assign({}, S.meta.custom || {}); let ch = false;
+  pairs.forEach(([key, v]) => { if (v && !optsFor(key).includes(v) && !(custom[key] || []).includes(v)) { custom[key] = (custom[key] || []).concat([v]).slice(-40); ch = true; } });
+  if (ch) { S.meta = Object.assign({}, S.meta, { custom }); await persist('meta', S.meta); }
+}
+// A dropdown that also takes your own text
+function pick(name, label, key, val, ph) {
+  const list = uniq(optsFor(key).concat([val]));
+  return `<div class="field"><label class="lbl" for="pk-${name}">${label}</label><select id="pk-${name}" name="${name}" data-pick="${key}">${ph ? `<option value="">${ph}</option>` : ''}${list.map(o => opt(o, o, o === val)).join('')}<option value="__own">+ Type your own…</option></select><input class="own hide" name="${name}__own" maxlength="60" placeholder="Type your own" aria-label="${label}: type your own"></div>`;
+}
+const pv = (fd, name) => { const v = fd.get(name) || ''; return v === '__own' ? (fd.get(name + '__own') || '').trim() : v; };
+// Tap-to-select options, more than one allowed, plus your own
+const chipHtml = (name, v, on) => `<label class="qo"><input type="checkbox" name="${name}" value="${esc(v)}" ${on ? 'checked' : ''}><span>${esc(v)}</span></label>`;
+function chips(name, label, hint) {
+  return `<div class="field"><span class="lbl">${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</span><div class="qos" data-name="${name}">${optsFor(name).map(v => chipHtml(name, v)).join('')}</div><div class="ownrow"><input name="${name}__own" maxlength="80" placeholder="Type your own" aria-label="${label}: type your own" data-own="${name}"><button class="btn" type="button" data-act="chip-own" data-name="${name}">${icon('plus')}Add</button></div></div>`;
+}
+const cv = (fd, name) => uniq(fd.getAll(name).concat([(fd.get(name + '__own') || '').trim()]));
+const quickText = (target, key) => `<div class="qos">${Q[key].map(v => `<button class="qb" type="button" data-act="txt-add" data-to="${target}" data-v="${esc(v)}">+ ${esc(v)}</button>`).join('')}</div>`;
+const quickDays = list => `<div class="qos">${list.map(([l, d, h]) => `<button class="qb" type="button" data-act="day-set" data-d="${d}" data-h="${h}">${l}</button>`).join('')}</div>`;
+const toSat = () => ((6 - new Date().getDay() + 7) % 7) || 7, toSun = () => ((7 - new Date().getDay()) % 7) || 7;
+
+/* ================= Filters, performance, Excel ================= */
+const dueAt = l => l.closed ? null : l.status === 'visit_scheduled' ? l.visitAt : l.nextFollowupAt;
+const isUnsent = l => unsentOf(l).length > 0 || (!l.sentAt && !l.adminId);
+const callToday = l => !l.closed && (!l.firstFollowupAt || !dueAt(l) || dueAt(l) < addDays(startOfDay(Date.now()), 1));
+const FNONE = { site: '', due: '', stage: '', heat: '', source: '', want: '', added: '' };
+const DUE = [['late', 'Overdue'], ['today', 'Today'], ['tomorrow', 'Tomorrow'], ['week', 'Next 7 days'], ['none', 'No date set']];
+const WANT = [['send', 'Waiting for documents / details'], ['visit', 'Said they will visit'], ['loan', 'Needs a loan'], ['price', 'Price concern'], ['family', 'Family will decide'], ['noans', 'Did not pick up last time']];
+const ADDED = [['1', 'Today'], ['7', 'Last 7 days'], ['30', 'Last 30 days']];
+const F_LABEL = { due: ['Call or visit due', () => DUE], stage: ['Stage', () => Object.entries(STATUS).map(([k, v]) => [k, v[0]])], heat: ['Interest', () => [['hot', 'Hot'], ['warm', 'Warm'], ['cold', 'Cold']]], want: ['What the customer said', () => WANT], source: ['Source', () => uniq(optsFor('source').concat(leadsArr().map(l => l.source))).map(s => [s, s])], added: ['Customer added', () => ADDED] };
+const activeF = () => Object.keys(F_LABEL).filter(k => S.lf[k]);
+function wants(l, w) {
+  if (w === 'send') return (l.toSend || []).length > 0;
+  const c = (l.log || []).filter(e => e.src !== 'admin' && CONTACT_TYPES.includes(e.t)); const last = c[c.length - 1];
+  if (w === 'noans') return !!last && (last.outcome === 'Not reachable' || (last.said || []).includes('Did not pick up'));
+  const txt = c.map(e => [e.outcome, e.note, ...(e.said || []), ...(e.asked || [])].join(' ')).join(' ') + ' ' + (l.notes || '');
+  return ({ visit: /will visit|visit agreed/i, loan: /loan/i, price: /price|discount/i, family: /family/i })[w].test(txt);
+}
+function matchLead(l, now, skipSite) {
+  const f = S.lf; const q = f.q.trim().toLowerCase(), qd = digits(q);
+  if (q && !((l.name || '').toLowerCase().includes(q) || (qd.length >= 3 && digits(l.phone).includes(qd)))) return false;
+  if (f.f === 'open' && l.closed) return false;
+  if (f.f === 'today' && !callToday(l)) return false;
+  if (f.f === 'hot' && tempOf(l, now) !== 'hot') return false;
+  if (f.f === 'unsent' && !isUnsent(l)) return false;
+  if (f.f === 'closed' && !l.closed) return false;
+  if (!skipSite && f.site && (l.project || '') !== (f.site === '__none' ? '' : f.site)) return false;
+  if (f.due) { if (l.closed) return false; const d = dueAt(l), t0 = startOfDay(now), t1 = addDays(t0, 1); if (f.due === 'none' ? d : !d) return false; if (f.due === 'late' && d >= now) return false; if (f.due === 'today' && (d < t0 || d >= t1)) return false; if (f.due === 'tomorrow' && (d < t1 || d >= addDays(t0, 2))) return false; if (f.due === 'week' && (d < t0 || d >= addDays(t0, 7))) return false; }
+  if (f.stage && l.status !== f.stage) return false;
+  if (f.heat && tempOf(l, now) !== f.heat) return false;
+  if (f.source && l.source !== f.source) return false;
+  if (f.want && !wants(l, f.want)) return false;
+  if (f.added && l.createdAt < addDays(startOfDay(now), 1 - Number(f.added))) return false;
+  return true;
+}
+function openFilters() {
+  openModal('Filter customers', `<div class="fgrid"><label class="field"><span class="lbl">Site</span><select name="site" id="ff-site"><option value="">All sites</option>${optsFor('project').map(s => opt(s, s, s === S.lf.site)).join('')}</select></label>${Object.entries(F_LABEL).map(([k, [l, o]]) => `<label class="field"><span class="lbl">${l}</span><select name="${k}" id="ff-${k}"><option value="">Any</option>${o().map(([v, t]) => opt(v, t, S.lf[k] === v)).join('')}</select></label>`).join('')}</div>`, { submit: 'Show customers', noFocus: true, onSubmit: async fd => { Object.keys(FNONE).forEach(k => { S.lf[k] = fd.get(k) || ''; }); if (S.lf.stage === 'booked' || S.lf.stage === 'lost') S.lf.f = 'all'; render(); } });
+}
+function workEvents(list) {
+  const out = []; (list || leadsArr()).forEach(l => {
+    (l.log || []).forEach(e => { if (e.src === 'admin') return; if (e.t === 'followup') out.push({ k: 'calls', at: e.at }); else if (e.t === 'visit_done') out.push({ k: 'visits', at: e.at }); });
+    if (l.status === 'booked') out.push({ k: 'bookings', at: l.bookedAt });
+  }); return out;
+}
+function perfCards() {
+  const all = leadsArr(); const ev = workEvents(); const ms = monthStart(Date.now()); const cnt = (k, s) => ev.filter(e => e.k === k && e.at >= (s || 0)).length;
+  const t = { l: all.length, c: cnt('calls'), v: cnt('visits'), b: cnt('bookings') };
+  const tile = (n, l, m, c) => `<div class="tile"><b>${n}</b><span>${c ? `<i class="key" style="background:${c}"></i>` : ''}${l}</span><small>${m} this month</small></div>`;
+  const sites = uniq(all.map(l => l.project || 'No site')).map(s => { const x = all.filter(l => (l.project || 'No site') === s); const e = workEvents(x); return { s, n: x.length, v: e.filter(y => y.k === 'visits').length, b: e.filter(y => y.k === 'bookings').length }; }).sort((a, b) => b.n - a.n);
+  return `<div class="card">${sectionHead('trophy', 'gold', 'My total work', t.l ? `${Math.round(t.b / t.l * 100)}% of my leads became bookings` : 'Your numbers start with your first customer')}<div class="card-b"><div class="tiles">${tile(t.l, 'Total leads', all.filter(l => l.createdAt >= ms).length)}${tile(t.c, 'Calls', cnt('calls', ms), 'var(--c1)')}${tile(t.v, 'Site visits', cnt('visits', ms), 'var(--c2)')}${tile(t.b, 'Bookings', cnt('bookings', ms), 'var(--c3)')}</div></div></div>
+    <div class="card">${sectionHead('trend', 'accent', 'My work graph', '', rangeSeg())}<div class="card-b">${waveChart(waveRows(S.range, ev), rangeText())}</div></div>
+    ${sites.length ? `<div class="card">${sectionHead('pin', 'info', 'My work by site', '')}<div class="card-b flush"><table class="tbl plain"><thead><tr><th>Site</th><th class="n">Leads</th><th class="n">Visits</th><th class="n">Bookings</th></tr></thead><tbody>${sites.map(x => `<tr><td><b>${esc(shortSite(x.s))}</b></td><td class="n">${x.n}</td><td class="n">${x.v}</td><td class="n">${x.b}</td></tr>`).join('')}</tbody></table></div></div>` : ''}`;
+}
+function myOptionsCard() {
+  const c = Object.entries(S.meta.custom || {}).filter(([, a]) => a.length); if (!c.length) return '';
+  return `<div class="card">${sectionHead('edit', 'info', 'My own options', 'Options you typed yourself. Remove the ones you don\'t need.')}<div class="card-b stack" style="gap:12px">${c.map(([k, a]) => `<div><div class="small muted" style="margin-bottom:6px">${esc(Q_LABEL[k] || k)}</div><div class="qos">${a.map(v => `<button class="qb" type="button" data-act="own-del" data-k="${k}" data-v="${esc(v)}" aria-label="Remove ${esc(v)}">${esc(v)} ×</button>`).join('')}</div></div>`).join('')}</div></div>`;
+}
+
+/* A small .xlsx writer, so Excel export also works offline */
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(); const parts = [], cen = []; let off = 0;
+  const u16 = n => [n & 255, n >> 8 & 255], u32 = n => [n & 255, n >>> 8 & 255, n >>> 16 & 255, n >>> 24 & 255];
+  files.forEach(([name, text]) => {
+    const nb = enc.encode(name), d = enc.encode(text), h = [...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc32(d)), ...u32(d.length), ...u32(d.length), ...u16(nb.length), ...u16(0)];
+    parts.push(new Uint8Array([0x50, 0x4B, 3, 4, ...h]), nb, d);
+    cen.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...h, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb); off += 30 + nb.length + d.length;
+  });
+  const cs = cen.reduce((a, b) => a + b.length, 0); const out = [...parts, ...cen, new Uint8Array([0x50, 0x4B, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cs), ...u32(off), 0, 0])];
+  const r = new Uint8Array(out.reduce((a, b) => a + b.length, 0)); let p = 0; out.forEach(b => { r.set(b, p); p += b.length; }); return r;
+}
+const colL = i => (i > 25 ? String.fromCharCode(64 + Math.floor(i / 26)) : '') + String.fromCharCode(65 + i % 26);
+// Column type: s = text, n = number, d = date and time, m = rupees
+function xlsx(sheets) {
+  const x = s => esc(String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''));
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = 'http://schemas.openxmlformats.org/', M = `xmlns="${NS}spreadsheetml/2006/main"`;
+  const sheet = s => {
+    const rows = s.rows.map((r, ri) => `<row r="${ri + 2}">${r.map((v, i) => { const ref = colL(i) + (ri + 2); const t = s.cols[i][2]; if (v == null || v === '') return ''; if (t === 'd') return `<c r="${ref}" s="2"><v>${((v - new Date(v).getTimezoneOffset() * MIN) / DAY + 25569).toFixed(9)}</v></c>`; if (t === 'n' || t === 'm') return `<c r="${ref}" s="${t === 'm' ? 3 : 0}"><v>${Number(v)}</v></c>`; return `<c r="${ref}" s="4" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`; }).join('')}</row>`).join('');
+    const ref = `A1:${colL(s.cols.length - 1)}${s.rows.length + 1}`;
+    return `${H}<worksheet ${M}><dimension ref="${ref}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${s.cols.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c[1]}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1" ht="22" customHeight="1">${s.cols.map((c, i) => `<c r="${colL(i)}1" s="1" t="inlineStr"><is><t>${x(c[0])}</t></is></c>`).join('')}</row>${rows}</sheetData><autoFilter ref="${ref}"/></worksheet>`;
+  };
+  return zipStore([
+    ['[Content_Types].xml', `${H}<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `${H}<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `${H}<workbook ${M} xmlns:r="${NS}officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `${H}<Relationships xmlns="${NS}package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `${H}<styleSheet ${M}><numFmts count="2"><numFmt numFmtId="164" formatCode="dd\\-mmm\\-yyyy\\ h:mm\\ AM/PM"/><numFmt numFmtId="165" formatCode="#,##0"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0E8C7A"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheet(s)]),
+  ]);
+}
+function customerBook(list) {
+  const last = l => (l.log || []).filter(e => CONTACT_TYPES.includes(e.t)).slice(-1)[0];
+  const cnt = (l, t) => (l.log || []).filter(e => e.t === t && e.src !== 'admin').length;
+  const hist = []; list.forEach(l => (l.log || []).forEach(e => hist.push([e.at, l.name, l.phone, l.project, entryText(e), tagText(e), e.note, e.next || e.when])));
+  hist.sort((a, b) => b[0] - a[0]);
+  return xlsx([
+    { name: 'Customers', cols: [['Customer', 24, 's'], ['Phone', 16, 's'], ['Site', 28, 's'], ['Stage', 16, 's'], ['Interest', 10, 's'], ['Source', 22, 's'], ['Budget', 16, 's'], ['Calls', 8, 'n'], ['Site visits', 11, 'n'], ['Last contact', 22, 'd'], ['Last conversation', 44, 's'], ['Still to send', 26, 's'], ['Next call or visit', 22, 'd'], ['Added on', 22, 'd'], ['Booked on', 22, 'd'], ['Plot', 10, 's'], ['Deal value (₹)', 16, 'm'], ['Lost reason', 22, 's'], ['Notes', 40, 's']],
+      rows: list.map(l => { const e = last(l), t = tempOf(l); return [l.name, l.phone, l.project, (STATUS[l.status] || [l.status])[0], t ? t[0].toUpperCase() + t.slice(1) : '', l.source, l.budget, cnt(l, 'followup'), cnt(l, 'visit_done'), l.lastTouchAt, e ? [e.outcome || e.reason, tagText(e), e.note].filter(Boolean).join(' · ') : '', (l.toSend || []).join(', '), dueAt(l), l.createdAt, l.status === 'booked' ? l.bookedAt : '', l.plotNo, l.dealValue, l.status === 'lost' ? l.lostReason : '', l.notes]; }) },
+    { name: 'Call history', cols: [['Date', 22, 'd'], ['Customer', 24, 's'], ['Phone', 16, 's'], ['Site', 28, 's'], ['Work done', 34, 's'], ['What the customer said', 44, 's'], ['Note', 36, 's'], ['Next call or visit', 22, 'd']], rows: hist },
+  ]);
+}
+function shownLeads() { const now = Date.now(); return leadsArr().filter(l => matchLead(l, now)); }
+function openExcel() {
+  const all = leadsArr(); if (!all.length) return toast('Add a customer first.'); const n = shownLeads().length;
+  openModal('Export to Excel', `<div class="note">The file has your customer list and the full call history, each on its own sheet.</div><div class="stack" style="gap:10px">${n && n !== all.length ? `<button class="btn primary bigshare" type="button" data-act="excel-go" data-v="shown">${icon('download')}Only the customers shown now · ${n}</button>` : ''}<button class="btn ${n && n !== all.length ? '' : 'primary'} bigshare" type="button" data-act="excel-go" data-v="all">${icon('download')}All customers · ${all.length}</button></div>`, { noSubmit: true });
+}
+const XL = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+async function excelGo(which) {
+  const list = (which === 'shown' ? shownLeads() : leadsArr()).sort((a, b) => (a.project || '').localeCompare(b.project || '') || a.name.localeCompare(b.name));
+  const data = customerBook(list); const name = `customers-${slug(meName())}-${dayKey(Date.now())}.xlsx`;
+  if (IN_CLAUDE) { try { const dl = await window.claude.use('downloads'); await dl.save({ filename: name, data: new Blob([data], { type: XL }) }); closeModal(); toast('Excel file saved'); } catch (e) { if (!(e && e.code === 'declined')) toast('Saving files isn\'t available in this view.', true); } return; }
+  const r = await shareOrDownload(name, data, XL); if (r === 'cancelled') return; closeModal(); toast('Excel file ready');
+}
+
+/* ================= Delete customer ================= */
+const goneUnsent = () => (S.meta.deleted || []).filter(d => !d.sent);
+function openDelete(id) {
+  const l = getLead(id); if (!l) return; const known = !!(l.sentAt || l.adminId);
+  openModal(`Delete ${l.name}?`, `<p style="margin:0">This removes the customer and all their calls and visits from your app and your graph. You can't undo it.</p>
+    ${l.status === 'booked' ? '<div class="callout bad"><b>This customer has a booking.</b> Deleting removes it from your booking count.</div>' : ''}
+    ${known ? '<div class="callout">Admin keeps their own record. They will see that you deleted this customer after your next Send to Admin.</div>' : ''}
+    ${pick('reason', 'Why? *', 'delreason', '', 'Choose…')}`, { submit: 'Delete customer', danger: true, noFocus: true, onSubmit: async fd => {
+    const reason = pv(fd, 'reason'); if (!reason) return 'Choose the reason.'; await remember([['delreason', reason]]);
+    if (known) {
+      const es = unsentOf(l); const d = { id: l.id, adminId: l.adminId || null, name: l.name, phone: l.phone, project: l.project || '', at: Date.now(), reason, sent: null, pending: es.length ? leadOut(l, es) : null };
+      S.meta = Object.assign({}, S.meta, { deleted: (S.meta.deleted || []).concat([d]).slice(-200) }); await persist('meta', S.meta);
+    }
+    await deleteLead(id);
+  } });
+}
+function leadOut(l, es) { return { id: l.id, adminId: l.adminId || null, name: l.name, phone: l.phone, project: l.project || '', source: l.source || '', budget: l.budget || '', notes: l.notes || '', createdAt: l.createdAt, entries: es.map(e => { const o = Object.assign({}, e); delete o.sent; delete o.undo; return o; }) }; }
+
 /* ================= Lead logic ================= */
 function applyLocal(L, e) {
   L.log = (L.log || []).concat([e]);
+  if (e.send && e.send.length) L.toSend = uniq((L.toSend || []).concat(e.send));
   switch (e.t) {
     case 'followup': if (!L.status || L.status === 'new') L.status = 'followup'; L.nextFollowupAt = e.next || null; break;
     case 'visit_scheduled': L.status = 'visit_scheduled'; L.visitAt = e.when || null; L.nextFollowupAt = null; break;
@@ -893,7 +1179,7 @@ function applyLocal(L, e) {
   if (CONTACT_TYPES.includes(e.t)) { L.lastTouchAt = Math.max(L.lastTouchAt || 0, e.at); if (!L.firstFollowupAt && e.at >= (L.assignedAt || 0)) L.firstFollowupAt = e.at; }
   L.lastActivityAt = Math.max(L.lastActivityAt || 0, e.at);
 }
-const UNDO_KEYS = ['status', 'closed', 'nextFollowupAt', 'visitAt', 'visitDoneAt', 'bookedAt', 'plotNo', 'dealValue', 'lostAt', 'lostReason', 'firstFollowupAt', 'lastTouchAt', 'lastActivityAt', 'name', 'phone', 'project', 'source', 'budget', 'notes'];
+const UNDO_KEYS = ['status', 'closed', 'nextFollowupAt', 'visitAt', 'visitDoneAt', 'bookedAt', 'plotNo', 'dealValue', 'lostAt', 'lostReason', 'firstFollowupAt', 'lastTouchAt', 'lastActivityAt', 'name', 'phone', 'project', 'source', 'budget', 'notes', 'toSend'];
 async function logEntry(id, e) {
   const src = getLead(id); if (!src) return;
   const L = clone(src); const undo = {}; UNDO_KEYS.forEach(k => { undo[k] = L[k] === undefined ? null : L[k]; });
@@ -902,7 +1188,7 @@ async function logEntry(id, e) {
   await persist('lead', L);
 }
 const unsentOf = l => (l.log || []).filter(e => e.t !== 'created' && e.src !== 'admin' && !e.sent);
-function pendingCount() { let n = 0; for (const l of S.leads.values()) { n += unsentOf(l).length; if (!l.sentAt && !l.adminId) n++; } return n; }
+function pendingCount() { let n = 0; for (const l of S.leads.values()) { n += unsentOf(l).length; if (!l.sentAt && !l.adminId) n++; } return n + goneUnsent().length; }
 function entryText(x) {
   let t = LOGT[x.t] || x.t;
   if (x.t === 'followup' && x.ch) t += ' · ' + (CHANNELS[x.ch] || x.ch);
@@ -915,21 +1201,22 @@ function entryText(x) {
 
 /* ================= Export to admin / import from admin ================= */
 function buildExport(all) {
-  const now = Date.now(); const cutoff = now - 7 * DAY; const leads = []; let entries = 0, newLeads = 0; const counts = {};
+  const now = Date.now(); const cutoff = now - 7 * DAY; const leads = []; const deleted = (S.meta.deleted || []).filter(d => all ? d.at >= cutoff : !d.sent); let entries = 0, newLeads = 0; const counts = {};
   for (const l of S.leads.values()) {
     const es = (l.log || []).filter(e => e.t !== 'created' && e.src !== 'admin' && (all ? e.at >= cutoff : !e.sent));
     const isNew = !l.sentAt && !l.adminId;
     if (!es.length && !(isNew || (all && !l.adminId && l.createdAt >= cutoff))) continue;
-    leads.push({ id: l.id, adminId: l.adminId || null, name: l.name, phone: l.phone, project: l.project || '', source: l.source || '', budget: l.budget || '', notes: l.notes || '', createdAt: l.createdAt, entries: es.map(e => { const o = Object.assign({}, e); delete o.sent; delete o.undo; return o; }) });
+    leads.push(leadOut(l, es));
     entries += es.length; if (isNew) newLeads++;
     es.forEach(e => { counts[e.t] = (counts[e.t] || 0) + 1; });
   }
-  if (newLeads) counts.lead = newLeads;
+  deleted.forEach(d => { if (!d.pending) return; leads.push(d.pending); entries += d.pending.entries.length; d.pending.entries.forEach(e => { counts[e.t] = (counts[e.t] || 0) + 1; }); });
+  if (newLeads) counts.lead = newLeads; if (deleted.length) counts.removed = deleted.length;
   const exportId = 'ex_' + uidGen(); const d = new Date(now);
-  const file = { type: FILE_STAFF, version: 1, exportId, exportedAt: now, staff: { key: S.profile.key, id: S.mode === 'cloud' ? S.me : null, name: S.profile.name, phone: S.profile.phone || '' }, note: '', leads };
-  return { file, entries, newLeads, counts, total: entries + newLeads, filename: `veershree-${slug(S.profile.name)}-${dayKey(now)}-${pad(d.getHours())}${pad(d.getMinutes())}.json` };
+  const file = { type: FILE_STAFF, version: 1, exportId, exportedAt: now, staff: { key: S.profile.key, id: S.mode === 'cloud' ? S.me : null, name: S.profile.name, phone: S.profile.phone || '' }, note: '', leads, deleted: deleted.map(d => ({ id: d.id, adminId: d.adminId, name: d.name, phone: d.phone, at: d.at, reason: d.reason })) };
+  return { file, entries, newLeads, counts, total: entries + newLeads + deleted.length, filename: `veershree-${slug(S.profile.name)}-${dayKey(now)}-${pad(d.getHours())}${pad(d.getMinutes())}.json` };
 }
-const CT = [['lead', 'new lead', 'new leads'], ['followup', 'follow-up', 'follow-ups'], ['visit_scheduled', 'visit scheduled', 'visits scheduled'], ['visit_done', 'site visit', 'site visits'], ['advance', 'deal step', 'deal steps'], ['booked', 'booking', 'bookings'], ['lost', 'lost lead', 'lost leads'], ['edited', 'edit', 'edits'], ['reopened', 'reopened', 'reopened']];
+const CT = [['lead', 'new lead', 'new leads'], ['followup', 'follow-up', 'follow-ups'], ['visit_scheduled', 'visit scheduled', 'visits scheduled'], ['visit_done', 'site visit', 'site visits'], ['advance', 'deal step', 'deal steps'], ['booked', 'booking', 'bookings'], ['lost', 'lost lead', 'lost leads'], ['edited', 'edit', 'edits'], ['reopened', 'reopened', 'reopened'], ['removed', 'customer deleted', 'customers deleted']];
 function countText(c) { return CT.filter(([k]) => c[k]).map(([k, a, b]) => `${c[k]} ${c[k] === 1 ? a : b}`).join(', ') || 'no updates'; }
 async function markSent(ex, method) {
   const now = Date.now(); const id = ex.file.exportId; const touched = [];
@@ -938,7 +1225,8 @@ async function markSent(ex, method) {
     L.log = (L.log || []).map(e => ids.has(e.id) ? Object.assign({}, e, { sent: id }) : e); L.sentAt = L.sentAt || now;
     S.leads.set(L.id, L); touched.push(L);
   });
-  S.meta = Object.assign({}, S.meta, { exports: (S.meta.exports || []).concat([{ id, at: now, count: ex.total, counts: ex.counts, method, note: ex.file.note || '' }]).slice(-60) });
+  const gone = new Set((ex.file.deleted || []).map(d => d.id));
+  S.meta = Object.assign({}, S.meta, { deleted: (S.meta.deleted || []).map(d => gone.has(d.id) ? Object.assign({}, d, { sent: d.sent || id }) : d), exports: (S.meta.exports || []).concat([{ id, at: now, count: ex.total, counts: ex.counts, method, note: ex.file.note || '' }]).slice(-60) });
   schedule();
   for (const L of touched) await persist('lead', L);
   await persist('meta', S.meta);
@@ -982,9 +1270,11 @@ function parseFileText(txt) {
 function importAdminLeads(d) {
   if (!d || d.type !== FILE_ADMIN || !Array.isArray(d.leads)) throw new Error(d && d.type === FILE_STAFF ? 'This is a staff file. Import it in the Admin app, not here.' : 'This isn\'t a leads file from admin.');
   let added = 0, updated = 0; const changed = [];
+  if (d.lists && typeof d.lists === 'object') S.meta = Object.assign({}, S.meta, { adminLists: d.lists });
   d.leads.forEach(al => {
     if (!al || !al.adminId || !al.name) return;
     const pk = phoneKey(al.phone);
+    if ((S.meta.deleted || []).some(x => (x.adminId === al.adminId || 's_' + x.id === al.adminId) && (!x.sent || (d.exportedAt || 0) < x.at))) return;
     const cur = leadsArr().find(l => l.adminId === al.adminId) || (pk.length === 10 ? leadsArr().find(l => phoneKey(l.phone) === pk) : null);
     if (cur) {
       const L = clone(cur); L.adminId = al.adminId; ['name', 'phone', 'project', 'source', 'budget', 'notes'].forEach(k => { if (al[k]) L[k] = al[k]; });
@@ -1017,7 +1307,9 @@ function render() {
   if (S.mode === 'loading') return;
   if (S.mode === 'cloud' && !S.loaded) { app.innerHTML = centerCard('Loading your data…', S.stale ? '<div class="callout warn">Your data can\'t be reached yet. Check your internet connection.</div>' : '<div class="skel"></div><div class="skel" style="width:70%"></div>'); return; }
   if (!S.profile) { app.innerHTML = vSetup(); restoreDirty(); restoreFocus(f); return; }
+  const sx = ['site-row', 'lf-row'].map(i => { const x = document.getElementById(i); return [i, x ? x.scrollLeft : 0]; });
   app.innerHTML = shell();
+  sx.forEach(([i, v]) => { const x = document.getElementById(i); if (x && v) x.scrollLeft = v; });
   restoreDirty(); renderDrawer(); restoreFocus(f);
 }
 function bannerHtml() {
@@ -1026,7 +1318,7 @@ function bannerHtml() {
   if (S.stale) return '<div class="banner"><span>Can\'t reach your saved data right now. New entries will sync when you\'re back online.</span></div>';
   return '';
 }
-const TABS = [['home', 'Home', 'myday'], ['leads', 'My leads', 'leads'], ['send', 'Send', 'inbox'], ['profile', 'Profile', 'team']];
+const TABS = [['home', 'Home', 'myday'], ['leads', 'Customers', 'leads'], ['send', 'Send', 'inbox'], ['profile', 'Profile', 'team']];
 function shell() {
   const n = pendingCount(); const dark = isDark(); const v = S.view;
   const last = (S.meta.exports || []).slice(-1)[0];
@@ -1038,7 +1330,7 @@ function shell() {
   return `<div class="sapp"><div class="s-wrap">
     <header class="s-top"><div class="logo staff">VS</div><div style="min-width:0;flex:1"><div class="s-brand">Veershree Staff</div><div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(meName())}${S.profile.phone ? ' · ' + esc(S.profile.phone) : ''}</div></div>
       <button class="ibtn" type="button" data-act="theme" aria-label="${dark ? 'Light mode' : 'Dark mode'}">${icon(dark ? 'sun' : 'moon')}</button>
-      <button class="btn primary sm" type="button" data-act="add-lead">${icon('plus')}Lead</button></header>
+      <button class="btn primary sm" type="button" data-act="add-lead">${icon('plus')}Customer</button></header>
     <main class="s-main">${bannerHtml()}${body}</main>
     ${bar}
     <nav class="snav" aria-label="Staff app">${TABS.map(([k, label, ic]) => `<button type="button" data-act="tab" data-v="${k}" ${v === k ? 'aria-current="page"' : ''}>${icon(ic)}<span>${label}</span>${k === 'send' && n ? `<span class="badge">${n}</span>` : k === 'home' && homeN ? `<span class="badge">${homeN}</span>` : ''}</button>`).join('')}</nav>
@@ -1066,50 +1358,57 @@ function vHome() {
   const row = ({ l, a }) => { const vis = l.status === 'visit_scheduled' && !!l.firstFollowupAt; return `<div class="li act" style="grid-template-columns:4px minmax(0,1.4fr) minmax(0,1fr) auto"><span class="prio" style="background:${prio[a.lvl] || 'var(--line)'}"></span><div><button class="ln" type="button" data-act="open-lead" data-id="${l.id}">${esc(l.name)}</button><div class="sub">${esc(l.project || '')} ${tempBadge(tempOf(l, now))}${unsentOf(l).length || (!l.sentAt && !l.adminId) ? ' <span class="pill warn">Not sent</span>' : ''}</div></div><div class="row">${alertChip(a)}</div><div class="row"><button class="btn sm primary" type="button" data-act="lead-act" data-kind="${vis ? 'visit_done' : 'followup'}" data-id="${l.id}">${icon(vis ? 'pin' : 'phone')}${vis ? 'Record visit' : 'Log call'}</button></div></div>`; };
   return `<div class="hero"><div class="hero-top"><div><h2>${greet}, ${esc(meName().split(' ')[0])}</h2><div class="s">${action.length ? `${action.length} ${action.length > 1 ? 'leads need' : 'lead needs'} you today.` : 'You\'re all caught up.'} Record each call and visit, then send it to admin.</div></div>${ring(onTrack, 88, 9, onTrack >= 80 ? '#4CCB86' : onTrack >= 50 ? '#EAB04A' : '#F27272', `<b>${onTrack}%</b><span>on track</span>`)}</div>
       <div class="hstats"><div class="hs"><b>${open.length}</b><span>Open leads</span></div><div class="hs"><b>${calls}</b><span>Calls today</span></div><div class="hs"><b>${visits}</b><span>Visits today</span></div><div class="hs"><b>${newL}</b><span>New leads today</span></div><div class="hs"><b>${n}</b><span>Not sent</span></div></div></div>
-    <div class="grid g-2"><button class="btn primary bigshare" type="button" data-act="add-lead">${icon('userplus')}Add new lead</button><button class="btn bigshare" type="button" data-act="tab" data-v="send">${icon('inbox')}Send · ${n}</button></div>
-    <div class="card">${sectionHead('alert', 'bad', 'Needs your action', 'Most urgent first', `<span class="badge ${action.length ? '' : 'soft'}">${action.length}</span>`)}<div class="card-b flush">${action.length ? `<div class="list">${action.map(row).join('')}</div>` : emptyState('check', open.length ? 'You\'re all caught up.' : 'No leads yet. Add your first lead, or import leads from admin in My leads.')}</div></div>
+    <div class="grid g-2"><button class="btn primary bigshare" type="button" data-act="add-lead">${icon('userplus')}Add customer</button><button class="btn bigshare" type="button" data-act="tab" data-v="send">${icon('inbox')}Send · ${n}</button></div>
+    <div class="card">${sectionHead('alert', 'bad', 'Needs your action', 'Most urgent first', `<span class="badge ${action.length ? '' : 'soft'}">${action.length}</span>`)}<div class="card-b flush">${action.length ? `<div class="list">${action.map(row).join('')}</div>` : emptyState('check', open.length ? 'You\'re all caught up.' : 'No leads yet. Add your first lead, or import leads from admin in Customers.')}</div></div>
     <div class="card">${sectionHead('calendar', 'info', 'Coming up', 'Planned follow-ups and visits')}<div class="card-b flush">${upcoming.length ? `<div class="list">${upcoming.map(({ l, a }) => `<div class="li li2" style="grid-template-columns:minmax(0,1fr) auto"><div><button class="ln" type="button" data-act="open-lead" data-id="${l.id}">${esc(l.name)}</button><div class="sub">${esc(a.txt)}</div></div>${statusPill(l.status)}</div>`).join('')}</div>` : emptyState('calendar', 'No follow-ups planned yet.')}</div></div>
     <div class="note row">${icon('shield', 'sm')}Admin sees your work only after you send it. Every entry keeps the time you recorded it.</div>`;
 }
 function vLeads() {
-  const now = Date.now(); const f = S.lf; const q = f.q.trim().toLowerCase(); const qd = digits(q);
-  let list = leadsArr();
-  if (q) list = list.filter(l => (l.name || '').toLowerCase().includes(q) || (qd.length >= 3 && digits(l.phone).includes(qd)));
-  if (f.f === 'open') list = list.filter(l => !l.closed);
-  else if (f.f === 'action') list = list.filter(l => { const a = leadAlert(l, now); return a && (a.lvl === 'bad' || a.lvl === 'warn'); });
-  else if (f.f === 'hot') list = list.filter(l => tempOf(l, now) === 'hot');
-  else if (f.f === 'unsent') list = list.filter(l => unsentOf(l).length || (!l.sentAt && !l.adminId));
-  else if (f.f === 'closed') list = list.filter(l => l.closed);
-  const withA = list.map(l => ({ l, a: leadAlert(l, now) })).sort((x, y) => ((x.a ? LVL_RANK[x.a.lvl] : 9) - (y.a ? LVL_RANK[y.a.lvl] : 9)) || (y.l.lastActivityAt || 0) - (x.l.lastActivityAt || 0));
-  return `<div class="grid g-2"><button class="btn primary bigshare" type="button" data-act="add-lead">${icon('userplus')}Add new lead</button><button class="btn bigshare" type="button" data-act="import-admin">${icon('download')}Leads from admin</button></div>
-    <div class="card"><div class="filters stack-f"><label class="searchbar">${icon('search')}<input type="search" id="s-q" placeholder="Search name or phone" value="${esc(f.q)}" data-inp="sq" aria-label="Search leads" autocomplete="off"></label>
-      <span class="seg">${[['open', 'Open'], ['action', 'Needs action'], ['hot', 'Hot'], ['unsent', 'Not sent'], ['closed', 'Booked / lost'], ['all', 'All']].map(([k, v]) => `<button type="button" data-act="lf" data-v="${k}" aria-pressed="${f.f === k}">${v}</button>`).join('')}</span></div>
-    ${withA.length ? `<div class="list">${withA.slice(0, 200).map(({ l, a }) => `<button type="button" class="lc" data-act="open-lead" data-id="${l.id}">${clientAv(l.name)}<span style="min-width:0"><span class="nm">${esc(l.name)}</span><span class="sub" style="display:block">${esc(l.phone || '')} · ${esc(l.project || '')}</span></span>${statusPill(l.status)}<span class="meta">${a && a.lvl !== 'ok' ? alertChip(a) : a ? `<span class="small muted">${esc(a.txt)}</span>` : l.status === 'booked' ? `<span class="small muted">Booked ${esc(fmtDate(l.bookedAt))}${l.dealValue ? ' · ' + money(l.dealValue) : ''}</span>` : ''}${tempBadge(tempOf(l, now))}${l.adminId ? '<span class="pill info">From admin</span>' : ''}${unsentOf(l).length || (!l.sentAt && !l.adminId) ? '<span class="pill warn">Not sent</span>' : ''}</span></button>`).join('')}</div>` : emptyState('search', q ? 'No lead matches your search.' : 'No leads here.')}</div>`;
+  const now = Date.now(); const f = S.lf; const all = leadsArr();
+  const anySite = all.filter(l => matchLead(l, now, true)); const sites = optsFor('project').concat(uniq(all.map(l => l.project)).filter(p => !optsFor('project').includes(p)));
+  const withA = all.filter(l => matchLead(l, now)).map(l => ({ l, a: leadAlert(l, now) })).sort((x, y) => ((x.a ? LVL_RANK[x.a.lvl] : 9) - (y.a ? LVL_RANK[y.a.lvl] : 9)) || (y.l.lastActivityAt || 0) - (x.l.lastActivityAt || 0));
+  const nSite = p => anySite.filter(l => (l.project || '') === p).length; const none = nSite('');
+  const af = activeF(); const filtered = af.length || f.site || f.q.trim();
+  const card = ({ l, a }) => { const tel = digits(l.phone); const wa = tel.length === 10 ? '91' + tel : tel; const e = (l.log || []).filter(x => CONTACT_TYPES.includes(x.t)).slice(-1)[0]; const said = e ? [tagText(e), e.note].filter(Boolean).join(' · ') : '';
+    return `<div class="lc">${clientAv(l.name)}<button type="button" class="who1" data-act="open-lead" data-id="${l.id}"><span class="nm">${esc(l.name)}</span><span class="sub" style="display:block">${esc(l.phone || '')} · ${esc(shortSite(l.project))}</span></button><span class="calls">${tel ? `<a class="ibtn call" href="tel:+${esc(wa)}" aria-label="Call ${esc(l.name)}">${icon('phone')}</a><a class="ibtn" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(l.name)}">${icon('chat')}</a>` : ''}</span>
+      <span class="meta">${statusPill(l.status)}${a && a.lvl !== 'ok' ? alertChip(a) : a ? `<span class="small muted">${esc(a.txt)}</span>` : l.status === 'booked' ? `<span class="small muted">Booked ${esc(fmtDate(l.bookedAt))}${l.dealValue ? ' · ' + money(l.dealValue) : ''}</span>` : ''}${tempBadge(tempOf(l, now))}${l.adminId ? '<span class="pill info">From admin</span>' : ''}${isUnsent(l) ? '<span class="pill warn">Not sent</span>' : ''}</span>
+      ${said ? `<span class="meta small muted">Last: ${esc(said)}</span>` : ''}</div>`; };
+  return `<div class="grid g-2"><button class="btn primary bigshare" type="button" data-act="add-lead">${icon('userplus')}Add customer${f.site && f.site !== '__none' ? ' to ' + esc(shortSite(f.site)) : ''}</button><button class="btn bigshare" type="button" data-act="import-admin">${icon('download')}Leads from admin</button></div>
+    <div class="scroll-x" id="site-row" role="group" aria-label="Site">${[['', 'All sites', anySite.length], ...sites.map(p => [p, shortSite(p), nSite(p)]), ...(none ? [['__none', 'No site', none]] : [])].map(([k, v, n]) => `<button class="fchip" type="button" data-act="site" data-v="${esc(k)}" aria-pressed="${f.site === k}">${esc(v)} <span class="c">${n}</span></button>`).join('')}</div>
+    <div class="card"><div class="filters stack-f"><label class="searchbar">${icon('search')}<input type="search" id="s-q" placeholder="Search name or phone" value="${esc(f.q)}" data-inp="sq" aria-label="Search customers" autocomplete="off"></label>
+      <span class="seg" id="lf-row">${[['open', 'Open'], ['today', 'Call today'], ['hot', 'Hot'], ['unsent', 'Not sent'], ['closed', 'Booked / lost'], ['all', 'All']].map(([k, v]) => `<button type="button" data-act="lf" data-v="${k}" aria-pressed="${f.f === k}">${v}</button>`).join('')}</span>
+      <div class="grid g-2"><button class="btn" type="button" data-act="filters">${icon('funnel')}More filters${af.length ? ` · ${af.length}` : ''}</button><button class="btn" type="button" data-act="excel">${icon('download')}Export to Excel</button></div>
+      ${af.length ? `<div class="qos">${af.map(k => { const o = F_LABEL[k][1]().find(x => x[0] === f[k]); return `<button class="fchip" type="button" data-act="f-off" data-k="${k}" aria-label="Remove filter">${esc(F_LABEL[k][0])}: ${esc(o ? o[1] : f[k])} ×</button>`; }).join('')}</div>` : ''}
+      <div class="spread small muted"><span>${withA.length} ${withA.length === 1 ? 'customer' : 'customers'}</span>${filtered ? '<button class="linkish" type="button" data-act="f-clear">Clear filters</button>' : ''}</div></div>
+    ${withA.length ? `<div class="list">${withA.slice(0, S.limit || 200).map(card).join('')}</div>${withA.length > (S.limit || 200) ? '<div class="empty"><button class="btn" type="button" data-act="more-leads">Show more</button></div>' : ''}` : emptyState('search', filtered ? 'No customer matches these filters.' : f.f === 'today' ? 'No calls left for today.' : 'No customers here yet.')}</div>`;
 }
 function vSend() {
   const n = pendingCount(); const exps = (S.meta.exports || []).slice().reverse();
   const items = []; leadsArr().forEach(l => { if (!l.sentAt && !l.adminId) items.push({ l, e: { t: 'created', at: l.createdAt, id: 'new_' + l.id }, isNew: true }); unsentOf(l).forEach(e => items.push({ l, e })); });
-  items.sort((a, b) => b.e.at - a.e.at);
+  const gone = goneUnsent(); items.sort((a, b) => b.e.at - a.e.at);
   const tone = { created: ['userplus', 'info'], followup: ['phone', 'accent'], visit_scheduled: ['calendar', 'info'], visit_done: ['pin', 'info'], advance: ['trend', 'gold'], booked: ['key', 'good'], lost: ['xcircle', 'bad'], edited: ['edit', 'info'], reopened: ['refresh', 'info'] };
   const lastIdx = {}; leadsArr().forEach(l => { const lg = l.log || []; if (lg.length) lastIdx[l.id] = lg[lg.length - 1].id; });
   return `<div class="card"><div class="card-b" style="padding-top:18px"><div class="row" style="gap:14px;flex-wrap:nowrap">${ring(n ? 100 : 0, 74, 8, n ? 'var(--warn)' : 'var(--good)', `<b>${n}</b><span>to send</span>`)}<div><b style="font-size:16px">${n ? `${n} ${n === 1 ? 'update is' : 'updates are'} waiting` : 'Nothing waiting'}</b><div class="small muted">${n ? 'Send them to admin before you leave for the day.' : exps.length ? 'Everything was sent ' + esc(fmtDT(exps[0].at)) : 'Updates you record appear here until you send them.'}</div></div></div>
-      ${n ? `<label class="field" style="margin-top:16px"><span class="lbl">Note for admin (optional)</span><textarea id="sh-note" class="keep" rows="2" maxlength="200" placeholder="e.g. Two families coming for a site visit tomorrow"></textarea></label>
+      ${n ? `<label class="field" style="margin-top:16px"><span class="lbl">Note for admin (optional)</span><textarea id="sh-note" class="keep" rows="2" maxlength="200" placeholder="e.g. Two families coming for a site visit tomorrow"></textarea></label><div style="margin-top:8px">${quickText('sh-note', 'adminnote')}</div>
       <button class="btn primary bigshare" type="button" data-act="send-open" style="margin-top:12px">${icon('check')}Send ${n} ${n === 1 ? 'update' : 'updates'} to Admin</button>` : ''}
       <button class="btn ghost" type="button" data-act="send-again" style="margin-top:8px;width:100%">${icon('refresh')}Send again: everything from the last 7 days</button>
     </div></div>
-    ${items.length ? `<div class="card">${sectionHead('inbox', 'warn', 'Not sent yet', 'Only you can see these')}<div class="card-b flush"><div class="list">${items.map(({ l, e, isNew }) => { const [ic, tn] = tone[e.t] || ['note', 'info']; const detail = isNew ? [l.phone, l.project].filter(Boolean).join(' · ') : [e.ch && CHANNELS[e.ch], e.outcome, e.reason, e.when && 'for ' + fmtDT(e.when), e.note].filter(Boolean).join(' · '); const canUndo = !isNew && lastIdx[l.id] === e.id; return `<div class="ob"><span class="ic tone-${tn}">${icon(ic, 'sm')}</span><div style="min-width:0"><b>${esc(isNew ? 'New lead' : (LOGT[e.t] || e.t))}</b> · <button class="linkish" type="button" data-act="open-lead" data-id="${l.id}">${esc(l.name)}</button><div class="sub">${esc(fmtDT(e.at))}${detail ? ' · ' + esc(detail) : ''}</div></div>${canUndo ? `<button class="ibtn" type="button" data-act="undo" data-id="${l.id}" aria-label="Undo this entry">${icon('x')}</button>` : isNew && (l.log || []).length <= 1 ? `<button class="ibtn" type="button" data-act="del-lead" data-id="${l.id}" aria-label="Delete this new lead">${icon('x')}</button>` : '<span></span>'}</div>`; }).join('')}</div></div></div>` : ''}
+    ${gone.length ? `<div class="card">${sectionHead('xcircle', 'bad', 'Deleted customers', 'Admin will be told when you send')}<div class="card-b flush"><div class="list">${gone.map(d => `<div class="ob"><span class="ic tone-bad">${icon('x', 'sm')}</span><div><b>${esc(d.name)}</b><div class="sub">${esc(d.reason)} · ${esc(fmtDT(d.at))}</div></div><span></span></div>`).join('')}</div></div></div>` : ''}
+    ${items.length ? `<div class="card">${sectionHead('inbox', 'warn', 'Not sent yet', 'Only you can see these')}<div class="card-b flush"><div class="list">${items.map(({ l, e, isNew }) => { const [ic, tn] = tone[e.t] || ['note', 'info']; const detail = isNew ? [l.phone, l.project].filter(Boolean).join(' · ') : [e.ch && CHANNELS[e.ch], e.outcome, e.reason, e.when && 'for ' + fmtDT(e.when), tagText(e), e.note].filter(Boolean).join(' · '); const canUndo = !isNew && lastIdx[l.id] === e.id; return `<div class="ob"><span class="ic tone-${tn}">${icon(ic, 'sm')}</span><div style="min-width:0"><b>${esc(isNew ? 'New lead' : (LOGT[e.t] || e.t))}</b> · <button class="linkish" type="button" data-act="open-lead" data-id="${l.id}">${esc(l.name)}</button><div class="sub">${esc(fmtDT(e.at))}${detail ? ' · ' + esc(detail) : ''}</div></div>${canUndo ? `<button class="ibtn" type="button" data-act="undo" data-id="${l.id}" aria-label="Undo this entry">${icon('x')}</button>` : isNew && (l.log || []).length <= 1 ? `<button class="ibtn" type="button" data-act="del-lead" data-id="${l.id}" aria-label="Delete this new lead">${icon('x')}</button>` : '<span></span>'}</div>`; }).join('')}</div></div></div>` : ''}
     <div class="card">${sectionHead('check', 'good', 'Sent to admin', exps.length ? `${exps.length} ${exps.length === 1 ? 'time' : 'times'}` : 'Nothing sent yet')}<div class="card-b flush">${exps.length ? `<div class="list">${exps.slice(0, 15).map(x => `<div class="ob"><span class="ic tone-good">${icon(x.method === 'copy' ? 'copy' : 'download', 'sm')}</span><div><b>${x.count} ${x.count === 1 ? 'update' : 'updates'}</b><div class="sub">${esc(countText(x.counts || {}))}${x.note ? ' · “' + esc(x.note) + '”' : ''}</div></div><span class="small muted">${esc(fmtDT(x.at))}</span></div>`).join('')}</div>` : emptyState('inbox', 'Send at least once a day, before you leave.')}</div></div>`;
 }
 function vProfile() {
   const p = S.profile; const dark = isDark();
   const mode = S.mode === 'cloud' ? ['Saved to your Claude account', 'Your data stays safe if you change or lose your phone.', 'good'] : S.mode === 'device' ? ['Saved on this phone only', 'Clearing the browser or changing phones can erase it. Keep a backup.', 'warn'] : ['Sample data', 'Nothing here is saved.', 'info'];
   const ai = (S.meta.adminImports || []).slice(-1)[0];
-  return `<div class="card">${sectionHead('team', 'accent', 'Your details', 'Shown to admin on every file you send')}<div class="card-b"><form id="profile-form" class="stack" style="gap:12px"><div class="fgrid"><label class="field"><span class="lbl">Full name *</span><input id="pf-name" name="name" maxlength="60" value="${esc(p.name)}"></label><label class="field"><span class="lbl">Mobile number</span><input id="pf-phone" name="phone" inputmode="tel" maxlength="20" value="${esc(p.phone || '')}"></label></div><div><button class="btn primary" type="submit">${icon('check')}Save details</button></div></form></div></div>
+  return `${perfCards()}
+    <button class="btn bigshare" type="button" data-act="excel">${icon('download')}Export customer list to Excel</button>
+    <div class="card">${sectionHead('team', 'accent', 'Your details', 'Shown to admin on every file you send')}<div class="card-b"><form id="profile-form" class="stack" style="gap:12px"><div class="fgrid"><label class="field"><span class="lbl">Full name *</span><input id="pf-name" name="name" maxlength="60" value="${esc(p.name)}"></label><label class="field"><span class="lbl">Mobile number</span><input id="pf-phone" name="phone" inputmode="tel" maxlength="20" value="${esc(p.phone || '')}"></label></div><div><button class="btn primary" type="submit">${icon('check')}Save details</button></div></form></div></div>
     <div class="card">${sectionHead('shield', mode[2], 'Where your data is kept', mode[0])}<div class="card-b stack" style="gap:12px"><div class="callout ${mode[2] === 'warn' ? 'warn' : ''}">${esc(mode[1])}</div>
       <div class="grid g-2"><button class="btn" type="button" data-act="backup">${icon('download')}Download backup</button><button class="btn" type="button" data-act="restore">${icon('refresh')}Restore backup</button></div>
       <div class="note">${leadsArr().length} leads · ${(S.meta.exports || []).length} files sent${ai ? ` · last leads from admin ${esc(fmtDT(ai.at))}` : ''}</div></div></div>
     <div class="card">${sectionHead('note', 'info', 'How it works', '')}<div class="card-b"><ol class="steps"><li>Add your leads, or import the leads admin sends you.</li><li>Record every call, site visit, deal step and booking as it happens.</li><li>Before you leave, open <b>Send</b> and tap <b>Send to Admin</b>. Send the file to admin on WhatsApp.</li><li>Admin imports the file, and your work shows up in the admin app.</li></ol></div></div>
-    <button class="btn" type="button" data-act="theme">${icon(dark ? 'sun' : 'moon')}${dark ? 'Light mode' : 'Dark mode'}</button>`;
+    ${myOptionsCard()}<button class="btn" type="button" data-act="theme">${icon(dark ? 'sun' : 'moon')}${dark ? 'Light mode' : 'Dark mode'}</button>`;
 }
 
 /* ================= Lead drawer ================= */
@@ -1132,11 +1431,12 @@ function renderDrawer() {
     <div class="db">
       ${un ? `<div class="callout warn spread"><span>${un} ${un === 1 ? 'update' : 'updates'} on this lead ${un === 1 ? 'is' : 'are'} not sent to admin yet.</span><button class="btn sm primary" type="button" data-act="send-open">Send to Admin</button></div>` : ''}
       ${main.length ? `<div class="qa">${main.map(([k, label, cls]) => `<button class="btn ${cls || ''}" type="button" data-act="lead-act" data-kind="${k}" data-id="${l.id}">${icon(AIC[k])}${esc(label)}</button>`).join('')}</div>` : ''}
-      <div class="qa2"><button class="btn sm" type="button" data-act="lead-act" data-kind="edit" data-id="${l.id}">${icon('edit')}Edit details</button>${l.closed ? `<button class="btn sm danger" type="button" data-act="lead-act" data-kind="reopen" data-id="${l.id}">${icon('refresh')}Reopen lead</button>` : ''}${!l.sentAt && !l.adminId && (l.log || []).length <= 1 ? `<button class="btn sm danger" type="button" data-act="del-lead" data-id="${l.id}">${icon('x')}Delete lead</button>` : ''}</div>
+      ${(l.toSend || []).length ? `<div class="callout accent spread"><span><b>Still to send:</b> ${esc(l.toSend.join(', '))}</span><button class="btn sm" type="button" data-act="sent-docs" data-id="${l.id}">${icon('check')}Sent to customer</button></div>` : ''}
+      <div class="qa2"><button class="btn sm" type="button" data-act="lead-act" data-kind="edit" data-id="${l.id}">${icon('edit')}Edit details</button>${l.closed ? `<button class="btn sm danger" type="button" data-act="lead-act" data-kind="reopen" data-id="${l.id}">${icon('refresh')}Reopen lead</button>` : ''}<button class="btn sm danger" type="button" data-act="del-lead" data-id="${l.id}">${icon('x')}Delete customer</button></div>
       ${l.status === 'booked' ? `<div class="callout accent">Booked ${esc(fmtDate(l.bookedAt))}${l.plotNo ? ' · Plot ' + esc(l.plotNo) : ''}${l.dealValue ? ' · ' + money(l.dealValue) : ''}</div>` : ''}
       ${l.status === 'lost' ? `<div class="callout bad">Lost · <b>${esc(l.lostReason || 'Other')}</b> · ${esc(fmtDT(l.lostAt))}</div>` : ''}
       <div class="card"><div class="card-b" style="padding-top:16px"><div class="kv">
-        <div><div class="k">Project</div><div class="v">${esc(l.project || '—')}</div></div>
+        <div><div class="k">Site</div><div class="v">${esc(l.project || '—')}</div></div>
         <div><div class="k">Source</div><div class="v">${esc(l.source || '—')}</div></div>
         <div><div class="k">Budget</div><div class="v">${esc(l.budget || '—')}</div></div>
         <div><div class="k">${l.adminId ? 'Assigned by admin' : 'Added'}</div><div class="v">${esc(fmtDT(l.assignedAt || l.createdAt))}</div></div>
@@ -1144,7 +1444,7 @@ function renderDrawer() {
         <div><div class="k">First follow-up</div><div class="v">${l.firstFollowupAt ? esc(fmtDT(l.firstFollowupAt)) : '<span style="color:var(--bad)">Not yet</span>'}</div></div>
         ${l.notes ? `<div style="grid-column:1/-1"><div class="k">Notes</div><div class="v" style="white-space:pre-wrap;font-weight:500">${esc(l.notes)}</div></div>` : ''}
       </div></div></div>
-      <div class="card">${sectionHead('audit', 'accent', 'History', `${log.length} entries`)}<div class="card-b"><div class="tl">${log.map(e => { const [ic, tone] = LOG_ICON[e.t] || ['note', 'muted']; const ns = e.t !== 'created' && e.src !== 'admin' && !e.sent; return `<div class="it"><span class="dot ${tone}">${icon(e.t === 'followup' && e.ch === 'whatsapp' ? 'chat' : ic)}</span><div><div class="h">${esc(entryText(e))}${ns ? ' <span class="pill warn">Not sent</span>' : e.sent ? ' <span class="pill good">Sent</span>' : ''}</div><div class="m">${esc(e.src === 'admin' ? 'Admin' : meName())} · ${esc(fmtDT(e.at))}${e.when ? ' · for ' + esc(fmtDT(e.when)) : ''}${e.next ? ' · next ' + esc(fmtDT(e.next)) : ''}</div>${e.note ? `<div class="x">${esc(e.note)}</div>` : ''}</div></div>`; }).join('')}</div></div></div>
+      <div class="card">${sectionHead('audit', 'accent', 'History', `${log.length} entries`)}<div class="card-b"><div class="tl">${log.map(e => { const [ic, tone] = LOG_ICON[e.t] || ['note', 'muted']; const ns = e.t !== 'created' && e.src !== 'admin' && !e.sent; return `<div class="it"><span class="dot ${tone}">${icon(e.t === 'followup' && e.ch === 'whatsapp' ? 'chat' : ic)}</span><div><div class="h">${esc(entryText(e))}${ns ? ' <span class="pill warn">Not sent</span>' : e.sent ? ' <span class="pill good">Sent</span>' : ''}</div><div class="m">${esc(e.src === 'admin' ? 'Admin' : meName())} · ${esc(fmtDT(e.at))}${e.when ? ' · for ' + esc(fmtDT(e.when)) : ''}${e.next ? ' · next ' + esc(fmtDT(e.next)) : ''}</div>${tagLines(e)}${e.note ? `<div class="x">${esc(e.note)}</div>` : ''}</div></div>`; }).join('')}</div></div></div>
     </div></aside></div>`;
   const dr = root.querySelector('.drawer'); if (dr && scroll) dr.scrollTop = scroll;
 }
@@ -1155,10 +1455,10 @@ function leadForm(l) {
   return `<div class="fgrid">
     <label class="field"><span class="lbl">Client name *</span><input id="lf-name" name="name" maxlength="80" value="${esc(l.name || '')}"></label>
     <label class="field"><span class="lbl">Phone *</span><input id="lf-phone" name="phone" inputmode="tel" maxlength="20" value="${esc(l.phone || '')}" placeholder="10-digit mobile"></label>
-    <label class="field"><span class="lbl">Project</span><input id="lf-proj" name="project" list="dl-proj" maxlength="60" value="${esc(l.project || c.projects[0])}"><datalist id="dl-proj">${c.projects.map(p => `<option value="${esc(p)}"></option>`).join('')}</datalist></label>
-    <label class="field"><span class="lbl">Source</span><select id="lf-src" name="source">${c.sources.map(p => opt(p, p, p === l.source)).join('')}${l.source && !c.sources.includes(l.source) ? opt(l.source, l.source, true) : ''}</select></label>
-    <label class="field"><span class="lbl">Budget</span><input id="lf-bud" name="budget" maxlength="40" value="${esc(l.budget || '')}" placeholder="e.g. 25–30 lakh"></label>
-    <label class="field full"><span class="lbl">Notes</span><textarea id="lf-notes" name="notes" rows="2" maxlength="600">${esc(l.notes || '')}</textarea></label>
+    ${pick('project', 'Site *', 'project', l.project || '', 'Choose the site…')}
+    ${pick('source', 'Source', 'source', l.source || c.sources[0])}
+    ${pick('budget', 'Budget', 'budget', l.budget || '', 'Not known yet')}
+    <label class="field full"><span class="lbl">Notes</span><textarea id="lf-notes" name="notes" rows="2" maxlength="600">${esc(l.notes || '')}</textarea></label><div class="full">${quickText('lf-notes', 'notes')}</div>
   </div><div id="dup-warn"></div>`;
 }
 function dupPreview(form, selfId) {
@@ -1167,17 +1467,18 @@ function dupPreview(form, selfId) {
   box.innerHTML = dup ? `<div class="callout warn">You already have this number: <b>${esc(dup.name)}</b> (${esc((STATUS[dup.status] || [''])[0])}). <button class="linkish" type="button" data-act="open-lead-close" data-id="${dup.id}">Open that lead</button></div>` : '';
 }
 function openAddLead() {
-  openModal('Add lead', leadForm(null), {
-    submit: 'Add lead', preview: f => dupPreview(f, null),
+  openModal('Add customer', leadForm({ project: S.view === 'leads' && S.lf.site !== '__none' ? S.lf.site : '' }), {
+    submit: 'Add customer', preview: f => dupPreview(f, null),
     onSubmit: async fd => {
       const name = (fd.get('name') || '').trim(), phone = (fd.get('phone') || '').trim();
       if (!name) return 'Enter the client\'s name.'; if (phoneKey(phone).length < 10) return 'Enter a valid 10-digit phone number.';
+      const project = pv(fd, 'project'), source = pv(fd, 'source'), budget = pv(fd, 'budget'); if (!project) return 'Choose the site.';
       const dup = leadsArr().find(x => phoneKey(x.phone) === phoneKey(phone));
-      if (dup && !S.modal.dupOk) { S.modal.dupOk = true; return `You already have ${dup.name} with this number. Press Add lead again to add it anyway.`; }
+      if (dup && !S.modal.dupOk) { S.modal.dupOk = true; return `You already have ${dup.name} with this number. Press Add customer again to add it anyway.`; }
       const now = Date.now();
-      const L = { id: 'sl_' + uidGen(), adminId: null, name, phone, project: (fd.get('project') || '').trim(), source: fd.get('source') || '', budget: (fd.get('budget') || '').trim(), notes: (fd.get('notes') || '').trim(), createdAt: now, assignedAt: now, status: 'new', closed: false, nextFollowupAt: null, visitAt: null, firstFollowupAt: null, lastTouchAt: null, lastActivityAt: now, sentAt: null, log: [{ id: 'c' + uidGen(), t: 'created', at: now }] };
-      S.leads.set(L.id, L); schedule(); await persist('lead', L);
-      toast('Lead added. Send to Admin when you\'re ready.');
+      const L = { id: 'sl_' + uidGen(), adminId: null, name, phone, project, source, budget, notes: (fd.get('notes') || '').trim(), createdAt: now, assignedAt: now, status: 'new', closed: false, nextFollowupAt: null, visitAt: null, firstFollowupAt: null, lastTouchAt: null, lastActivityAt: now, sentAt: null, log: [{ id: 'c' + uidGen(), t: 'created', at: now }] };
+      S.leads.set(L.id, L); schedule(); await persist('lead', L); await remember([['project', project], ['source', source], ['budget', budget]]);
+      toast('Customer added. Send to Admin when you\'re ready.');
     },
   });
 }
@@ -1185,45 +1486,53 @@ function leadAct(kind, id) {
   const l = getLead(id); if (!l) return; const c = cfg();
   const nextField = (lbl, def, name) => `<label class="field"><span class="lbl">${lbl}</span><input id="m-next" type="datetime-local" name="${name || 'next'}" value="${def ? toLocalInput(def) : ''}"></label>`;
   const note = (ph, req) => `<label class="field"><span class="lbl">${req ? 'Note *' : 'Note'}</span><textarea id="m-note" name="note" rows="2" maxlength="400" placeholder="${esc(ph || '')}"></textarea></label>`;
+  const days = quickDays([['Today 6 PM', 0, 18], ['Tomorrow', 1, 11], ['In 2 days', 2, 11], ['Saturday', toSat(), 11], ['Sunday', toSun(), 11], ['In 1 week', 7, 11], ['In 1 month', 30, 11]]);
+  const vdays = quickDays([['Tomorrow 11 AM', 1, 11], ['Tomorrow 4 PM', 1, 16], ['Saturday', toSat(), 11], ['Sunday', toSun(), 11]]);
+  const txt = fd => (fd.get('note') || '').trim(); const keep = (...a) => remember(a.flatMap(([k, v]) => [].concat(v).map(x => [k, x])));
   if (kind === 'followup') {
     openModal(`Log call · ${l.name}`, `<div class="field"><span class="lbl">How</span><span class="seg">${Object.entries(CHANNELS).map(([k, v], i) => `<label><input type="radio" name="ch" value="${k}" ${i === 0 ? 'checked' : ''}><span>${v}</span></label>`).join('')}</span></div>
-      <label class="field"><span class="lbl">Outcome</span><select id="m-out" name="outcome">${OUTCOMES.map(o => opt(o, o)).join('')}</select></label>${note('What did the client say?')}${nextField('Next follow-up', tomorrowAt(11))}
+      ${chips('said', 'What did the customer say?', 'Tap all that apply')}${chips('send', 'What should we send them?')}${chips('asked', 'What did they ask about?')}
+      ${pick('outcome', 'Result of the call', 'outcome')}${note('Anything else (optional)')}${nextField('Next follow-up', tomorrowAt(11))}${days}
       <label class="check"><input type="checkbox" name="nonext" id="m-nonext"> No further follow-up needed</label>`, {
-      submit: 'Save', onSubmit: async fd => {
+      submit: 'Save call', noFocus: true, onSubmit: async fd => {
+        const outcome = pv(fd, 'outcome'); if (!outcome) return 'Type the result of the call.';
         const next = fd.get('nonext') ? null : fromLocalInput(fd.get('next'));
         if (!fd.get('nonext') && !next) return 'Pick the next follow-up date, or tick "No further follow-up needed".';
-        await logEntry(id, { t: 'followup', ch: fd.get('ch'), outcome: fd.get('outcome'), note: (fd.get('note') || '').trim(), next }); toast('Call saved');
+        const said = cv(fd, 'said'), send = cv(fd, 'send'), asked = cv(fd, 'asked');
+        await keep(['said', said], ['send', send], ['asked', asked], ['outcome', outcome]);
+        await logEntry(id, { t: 'followup', ch: fd.get('ch'), outcome, said, send, asked, note: txt(fd), next }); toast('Call saved');
       } });
   } else if (kind === 'visit_schedule') {
-    openModal(`Schedule site visit · ${l.name}`, `${nextField('Visit date and time *', tomorrowAt(11), 'when')}${note('Pickup point, family members coming…')}`, {
-      submit: 'Schedule visit', onSubmit: async fd => { const when = fromLocalInput(fd.get('when')); if (!when) return 'Pick the visit date and time.'; await logEntry(id, { t: 'visit_scheduled', when, note: (fd.get('note') || '').trim() }); toast('Visit scheduled'); } });
+    openModal(`Schedule site visit · ${l.name}`, `${nextField('Visit date and time *', tomorrowAt(11), 'when')}${vdays}${chips('visitinfo', 'Visit details')}${note('Anything else (optional)')}`, {
+      submit: 'Schedule visit', noFocus: true, onSubmit: async fd => { const when = fromLocalInput(fd.get('when')); if (!when) return 'Pick the visit date and time.'; const said = cv(fd, 'visitinfo'); await keep(['visitinfo', said]); await logEntry(id, { t: 'visit_scheduled', when, said, note: txt(fd) }); toast('Visit scheduled'); } });
   } else if (kind === 'visit_done') {
     openModal(`Site visit done · ${l.name}`, `<div class="callout accent">The person who does the site visit can earn the ${c.closerShare}% incentive share, so record it under your name.</div>
-      <label class="field"><span class="lbl">Client's reaction</span><select id="m-out" name="outcome">${['Liked the plot', 'Wants to compare', 'Liked, price concern', 'Needs family visit', 'Did not like'].map(o => opt(o, o)).join('')}</select></label>${note('')}${nextField('Next follow-up', tomorrowAt(11))}`, {
-      submit: 'Save visit', onSubmit: async fd => { const next = fromLocalInput(fd.get('next')); if (!next) return 'Pick the next follow-up date.'; await logEntry(id, { t: 'visit_done', outcome: fd.get('outcome'), note: (fd.get('note') || '').trim(), next }); toast('Site visit saved'); } });
+      ${pick('outcome', 'Customer\'s reaction', 'reaction')}${chips('feedback', 'What did they say?', 'Tap all that apply')}${chips('send', 'What should we send them?')}${note('Anything else (optional)')}${nextField('Next follow-up', tomorrowAt(11))}${days}`, {
+      submit: 'Save visit', noFocus: true, onSubmit: async fd => { const outcome = pv(fd, 'outcome'); if (!outcome) return 'Type the customer\'s reaction.'; const next = fromLocalInput(fd.get('next')); if (!next) return 'Pick the next follow-up date.'; const said = cv(fd, 'feedback'), send = cv(fd, 'send'); await keep(['reaction', outcome], ['feedback', said], ['send', send]); await logEntry(id, { t: 'visit_done', outcome, said, send, note: txt(fd), next }); toast('Site visit saved'); } });
   } else if (kind === 'advance') {
-    openModal(`Deal moved forward · ${l.name}`, `<div class="callout accent">Use this when you move the deal ahead: negotiation, payment plan, token date, loan help. Only taking a call doesn't count.</div>${note('What moved forward?', true)}${nextField('Next follow-up', tomorrowAt(11))}`, {
-      submit: 'Save', onSubmit: async fd => { const n2 = (fd.get('note') || '').trim(); if (!n2) return 'Describe what moved forward.'; const next = fromLocalInput(fd.get('next')); if (!next) return 'Pick the next follow-up date.'; await logEntry(id, { t: 'advance', note: n2, next }); toast('Saved'); } });
+    openModal(`Deal moved forward · ${l.name}`, `<div class="callout accent">Use this when you move the deal ahead: negotiation, payment plan, token date, loan help. Only taking a call doesn't count.</div>${chips('deal', 'What moved forward? *', 'Tap all that apply')}${note('Anything else (optional)')}${nextField('Next follow-up', tomorrowAt(11))}${days}`, {
+      submit: 'Save', noFocus: true, onSubmit: async fd => { const said = cv(fd, 'deal'); if (!said.length && !txt(fd)) return 'Choose or type what moved forward.'; const next = fromLocalInput(fd.get('next')); if (!next) return 'Pick the next follow-up date.'; await keep(['deal', said]); await logEntry(id, { t: 'advance', said, note: txt(fd), next }); toast('Saved'); } });
   } else if (kind === 'booked') {
-    openModal(`Mark booked · ${l.name}`, `<div class="fgrid"><label class="field"><span class="lbl">Booking date</span><input id="m-bd" type="date" name="bdate" value="${dayKey(Date.now())}" max="${dayKey(Date.now())}"></label><label class="field"><span class="lbl">Plot number</span><input id="m-plot" name="plot" maxlength="20"></label><label class="field"><span class="lbl">Deal value (₹)</span><input id="m-val" name="value" type="number" min="0" step="1000"></label></div>${note('Token amount, payment plan…')}<div class="note">Admin works out the incentive split after importing your file.</div>`, {
-      submit: 'Confirm booking', onSubmit: async fd => { const bd = fd.get('bdate'); let at = Date.now(); if (bd && bd !== dayKey(at)) at = keyToMs(bd) + 12 * HOUR; await logEntry(id, { t: 'booked', bookedAt: at, plotNo: (fd.get('plot') || '').trim(), dealValue: Number(fd.get('value')) || 0, note: (fd.get('note') || '').trim() }); toast('Booking saved'); } });
+    openModal(`Mark booked · ${l.name}`, `<div class="fgrid"><label class="field"><span class="lbl">Booking date</span><input id="m-bd" type="date" name="bdate" value="${dayKey(Date.now())}" max="${dayKey(Date.now())}"></label><label class="field"><span class="lbl">Plot number</span><input id="m-plot" name="plot" maxlength="20"></label><label class="field"><span class="lbl">Deal value (₹)</span><input id="m-val" name="value" type="number" inputmode="numeric" min="0" step="any"></label></div>${chips('payment', 'Payment')}${note('Anything else (optional)')}<div class="note">Admin works out the incentive split after importing your file.</div>`, {
+      submit: 'Confirm booking', noFocus: true, onSubmit: async fd => { const bd = fd.get('bdate'); let at = Date.now(); if (bd && bd !== dayKey(at)) at = keyToMs(bd) + 12 * HOUR; const said = cv(fd, 'payment'); await keep(['payment', said]); await logEntry(id, { t: 'booked', bookedAt: at, plotNo: (fd.get('plot') || '').trim(), dealValue: Number(fd.get('value')) || 0, said, note: txt(fd) }); toast('Booking saved'); } });
   } else if (kind === 'lost') {
-    openModal(`Mark lost · ${l.name}`, `<label class="field"><span class="lbl">Main reason *</span><select id="m-reason" name="reason"><option value="">Choose…</option>${c.lostReasons.map(o => opt(o, o)).join('')}</select></label>${note('')}`, {
-      submit: 'Mark lost', danger: true, onSubmit: async fd => { const reason = fd.get('reason'); if (!reason) return 'Choose the main reason.'; await logEntry(id, { t: 'lost', reason, note: (fd.get('note') || '').trim() }); toast('Marked lost'); } });
+    openModal(`Mark lost · ${l.name}`, `${pick('reason', 'Main reason *', 'lost', '', 'Choose…')}${note('Anything else (optional)')}`, {
+      submit: 'Mark lost', danger: true, noFocus: true, onSubmit: async fd => { const reason = pv(fd, 'reason'); if (!reason) return 'Choose the main reason.'; await keep(['lost', reason]); await logEntry(id, { t: 'lost', reason, note: txt(fd) }); toast('Marked lost'); } });
   } else if (kind === 'edit') {
     openModal(`Edit · ${l.name}`, leadForm(l), {
       submit: 'Save changes', preview: f => dupPreview(f, l.id), onSubmit: async fd => {
-        const nv = { name: (fd.get('name') || '').trim(), phone: (fd.get('phone') || '').trim(), project: (fd.get('project') || '').trim(), source: fd.get('source') || '', budget: (fd.get('budget') || '').trim(), notes: (fd.get('notes') || '').trim() };
+        const nv = { name: (fd.get('name') || '').trim(), phone: (fd.get('phone') || '').trim(), project: pv(fd, 'project'), source: pv(fd, 'source'), budget: pv(fd, 'budget'), notes: (fd.get('notes') || '').trim() };
         if (!nv.name) return 'Enter the client\'s name.'; if (phoneKey(nv.phone).length < 10) return 'Enter a valid 10-digit phone number.';
-        const labels = { name: 'Name', phone: 'Phone', project: 'Project', source: 'Source', budget: 'Budget', notes: 'Notes' };
+        if (!nv.project) return 'Choose the site.'; await remember(['project', 'source', 'budget'].map(k => [k, nv[k]]));
+        const labels = { name: 'Name', phone: 'Phone', project: 'Site', source: 'Source', budget: 'Budget', notes: 'Notes' };
         const fields = {}; const diff = []; Object.keys(nv).forEach(k => { if ((l[k] || '') !== nv[k]) { fields[k] = nv[k]; diff.push(k === 'notes' ? 'Notes changed' : `${labels[k]}: ${l[k] || '—'} → ${nv[k] || '—'}`); } });
         if (!diff.length) return;
         if (!l.sentAt && !l.adminId) { const L = clone(l); Object.assign(L, fields); S.leads.set(L.id, L); schedule(); await persist('lead', L); toast('Changes saved'); return; }
         await logEntry(id, { t: 'edited', fields, note: diff.join('; ') }); toast('Changes saved');
       } });
   } else if (kind === 'reopen') {
-    openModal(`Reopen · ${l.name}`, `${note('Why is this lead open again?', true)}${nextField('Next follow-up', tomorrowAt(11))}`, {
-      submit: 'Reopen', onSubmit: async fd => { const n2 = (fd.get('note') || '').trim(); if (!n2) return 'Write the reason.'; await logEntry(id, { t: 'reopened', note: n2, next: fromLocalInput(fd.get('next')) || tomorrowAt(11) }); toast('Lead reopened'); } });
+    openModal(`Reopen · ${l.name}`, `${chips('reopen', 'Why is this customer open again? *')}${note('Anything else (optional)')}${nextField('Next follow-up', tomorrowAt(11))}`, {
+      submit: 'Reopen', noFocus: true, onSubmit: async fd => { const said = cv(fd, 'reopen'); if (!said.length && !txt(fd)) return 'Choose or type the reason.'; await keep(['reopen', said]); await logEntry(id, { t: 'reopened', said, note: txt(fd), next: fromLocalInput(fd.get('next')) || tomorrowAt(11) }); toast('Lead reopened'); } });
   }
 }
 async function undoLast(id) {
@@ -1237,7 +1546,7 @@ async function deleteLead(id) {
   S.leads.delete(id); S.drawer = null; schedule();
   if (S.mode === 'cloud') { try { await queued(id, () => S.db.doc(`${basePath()}/${id}`).delete()); } catch (e) { toast('Couldn\'t delete right now.', true); } }
   else if (S.mode === 'device') saveDevice();
-  toast('Lead deleted');
+  toast('Customer deleted');
 }
 function openImportAdmin() {
   openModal('Import leads from admin', `<div class="note">Open the leads file admin sent you on WhatsApp, or paste its text below.</div>
@@ -1285,7 +1594,20 @@ const H = {
   'send-copy': () => deliver('copy'),
   'import-admin': () => openImportAdmin(),
   undo: el => confirmBox('Remove this entry?', 'It hasn\'t been sent, so admin never saw it.', 'Remove', () => undoLast(el.dataset.id), true),
-  'del-lead': el => confirmBox('Delete this lead?', 'It hasn\'t been sent to admin yet.', 'Delete', () => deleteLead(el.dataset.id), true),
+  'del-lead': el => openDelete(el.dataset.id),
+  wrange: el => { S.range = el.dataset.v; render(); },
+  site: el => { S.lf.site = el.dataset.v; render(); },
+  filters: () => openFilters(),
+  'f-off': el => { S.lf[el.dataset.k] = ''; render(); },
+  'f-clear': () => { Object.assign(S.lf, FNONE, { q: '' }); render(); },
+  'more-leads': () => { S.limit = (S.limit || 200) + 200; render(); },
+  excel: () => openExcel(),
+  'excel-go': el => excelGo(el.dataset.v),
+  'chip-own': el => { const row = el.closest('.field'); const i = row.querySelector('[data-own]'); const v = i.value.trim(); if (!v) return i.focus(); const box = row.querySelector('.qos'); const ex = [...box.querySelectorAll('input')].find(x => x.value.toLowerCase() === v.toLowerCase()); if (ex) ex.checked = true; else box.insertAdjacentHTML('beforeend', chipHtml(el.dataset.name, v, true)); i.value = ''; },
+  'txt-add': el => { const t = document.getElementById(el.dataset.to); if (!t) return; if (!t.value.includes(el.dataset.v)) t.value = (t.value.trim() ? t.value.trim() + ', ' : '') + el.dataset.v; if (t.classList.contains('keep')) S.dirty[t.id] = t.value; },
+  'day-set': el => { const t = $('#m-next'); if (!t) return; const d = new Date(addDays(startOfDay(Date.now()), Number(el.dataset.d))); d.setHours(Number(el.dataset.h)); t.value = toLocalInput(d.getTime()); S.modal.nextSet = true; const n = $('#m-nonext'); if (n) n.checked = false; },
+  'own-del': async el => { const c = Object.assign({}, S.meta.custom); c[el.dataset.k] = c[el.dataset.k].filter(v => v !== el.dataset.v); S.meta = Object.assign({}, S.meta, { custom: c }); render(); await persist('meta', S.meta); },
+  'sent-docs': async el => { const L = clone(getLead(el.dataset.id)); L.toSend = []; S.leads.set(L.id, L); render(); await persist('lead', L); toast('Marked as sent'); },
   backup: () => { const ex = exportBackup(); openModal('Download backup', `<div class="note">A full copy of your leads and history. Keep it somewhere safe, like your WhatsApp chat with yourself.</div><div class="grid g-2"><button class="btn primary bigshare" type="button" data-act="send-file">${icon('download')}Share file</button><button class="btn bigshare" type="button" data-act="send-copy">${icon('copy')}Copy as text</button></div><div class="note">File: ${esc(ex.filename)}</div>`, { noSubmit: true }); },
   restore: () => openRestore(),
   theme: () => { const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; lsSet('vss-theme', t); render(); },
@@ -1310,6 +1632,17 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('role') === 'button' && e.target.dataset.act) { e.preventDefault(); e.target.click(); return; }
   if (e.key === 'Escape') { if (S.modal) closeModal(); else if (S.drawer) { S.drawer = null; renderDrawer(); } }
 });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.pick) { const own = t.parentElement.querySelector('.own'); const on = t.value === '__own'; own.classList.toggle('hide', !on); if (on) own.focus(); if (S.modal) S.modal.picked = true; }
+  if (t.id === 'm-next' && S.modal) S.modal.nextSet = true;
+  if (t.name === 'said' && t.checked && SAID_RULE[t.value] && S.modal) {
+    const [out, d] = SAID_RULE[t.value]; const o = document.getElementById('pk-outcome'), nx = $('#m-next');
+    if (o && !S.modal.picked) o.value = out;
+    if (nx && !S.modal.nextSet) { const at = new Date(addDays(startOfDay(Date.now()), d())); at.setHours(11); nx.value = toLocalInput(at.getTime()); }
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.own) { e.preventDefault(); e.target.closest('.ownrow').querySelector('button').click(); } });
 let _qT = 0;
 document.addEventListener('input', e => {
   const t = e.target;
